@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101210" />
+  <title>AetherForge — AI Art Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="AetherForge home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.8 19.4 12.6 29.2 16l-9.8 3.4L16 29.2l-3.4-9.8L2.8 16l9.8-3.4L16 2.8Z"/><path d="m25.4 3.6.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z"/></svg></span>
+        <span class="brand-name">aether<span>forge</span><small>CREATIVE STUDIO</small></span>
+      </a>
+      <button class="workspace-switch"><span class="workspace-avatar">A</span><span class="workspace-copy"><b>My workspace</b><small>Personal plan</small></span><span class="chevron">⌄</span></button>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="create"><span class="nav-icon">✳</span> Create <span class="nav-shortcut">⌘ 1</span></button>
+        <button class="nav-item" data-view="gallery"><span class="nav-icon">▦</span> My gallery <span id="gallery-count" class="nav-count">0</span></button>
+        <button class="nav-item" data-view="explore"><span class="nav-icon">◉</span> Explore</button>
+      </nav>
+      <div class="nav-label projects-label">YOUR PROJECTS <button id="add-project" class="plus-btn" title="New project">+</button></div>
+      <div id="project-list" class="project-list">
+        <button class="project-link selected"><span class="project-dot lilac"></span> The starbound atlas</button>
+        <button class="project-link"><span class="project-dot peach"></span> Mosslight valley</button>
+        <button class="project-link"><span class="project-dot blue"></span> Character studies</button>
+      </div>
+      <div class="sidebar-spacer"></div>
+      <div class="api-card">
+        <div class="api-top"><span id="api-indicator" class="api-indicator"></span><span id="api-label">Preview mode</span><button id="api-settings" aria-label="Connection settings" title="Connection settings">···</button></div>
+        <p id="api-description">Connect a local ComfyUI backend to generate real images.</p>
+        <button id="connect-btn" class="connect-link">Configure connection <span>↗</span></button>
+      </div>
+      <button class="profile"><span class="profile-avatar">MK</span><span class="profile-name"><b>Maker</b><small>Free workspace</small></span><span class="profile-more">···</span></button>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><i>/</i><b id="breadcrumb-project">The starbound atlas</b></div>
+        <div class="top-actions"><span class="credits"><span>✦</span> <b>∞</b> <small>local</small></span><button class="icon-button" id="help-btn" aria-label="Help" title="Help">?</button><button class="avatar-mini" title="Account">MK</button></div>
+      </header>
+      <section id="create-view" class="content-view">
+        <div class="page-heading"><div><div class="overline"><span class="overline-line"></span> YOUR CREATIVE CANVAS</div><h1>Make something <em>otherworldly.</em></h1><p>Turn the pictures in your head into art. Your next great idea starts here.</p></div><button id="history-btn" class="history-button"><span>◷</span> Recent generations</button></div>
+
+        <div class="studio-layout">
+          <section class="create-column">
+            <div class="prompt-card">
+              <div class="card-topline"><div class="card-title"><span class="sparkle-small">✳</span><span>Describe your image</span></div><span class="prompt-hint">Be as imaginative as you like</span></div>
+              <label class="sr-only" for="prompt">Image prompt</label>
+              <textarea id="prompt" maxlength="1200" placeholder="A tiny observatory perched on the back of a sleeping whale, drifting through a sea of stars..."></textarea>
+              <div class="prompt-bottom"><button id="enhance-btn" class="text-action"><span>✦</span> Inspire me</button><span id="prompt-count">0 / 1200</span></div>
+              <div class="divider"></div>
+              <div class="prompt-options"><div class="option-label">STYLE</div><div id="style-list" class="style-list">
+                <button class="style-chip selected" data-style="Dreamlike"><span>✧</span> Dreamlike</button><button class="style-chip" data-style="Cinematic"><span>◈</span> Cinematic</button><button class="style-chip" data-style="Illustration"><span>✿</span> Illustration</button><button class="style-chip" data-style="Pixel art"><span>▦</span> Pixel art</button><button class="style-chip" data-style="3D render"><span>◉</span> 3D render</button><button class="style-chip more-style" id="more-styles"><span>＋</span> More</button>
+              </div></div>
+            </div>
+
+            <div class="canvas-heading"><div><h2>Your canvas</h2><span id="canvas-subtitle">Your creations will appear here</span></div><div class="canvas-actions"><button id="clear-canvas" class="subtle-button" title="Clear canvas">Clear</button><button id="view-toggle" class="view-toggle" aria-label="Toggle grid">▦</button></div></div>
+            <div id="result-area" class="result-area">
+              <div id="empty-state" class="empty-state">
+                <div class="empty-illustration"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="planet"><span></span></div><div class="star star-a">✦</div><div class="star star-b">✧</div><div class="star star-c">·</div></div>
+                <h3>A blank canvas is full of possibility.</h3><p>Write a prompt above, choose a style, and let your imagination take shape.</p>
+                <div class="suggestions"><button class="suggestion" data-prompt="A glass greenhouse floating above the clouds at golden hour, tiny glowing flowers, dreamy editorial illustration">Floating greenhouse <span>↗</span></button><button class="suggestion" data-prompt="An ancient forest spirit made of moss and tiny mushrooms, gentle expression, moonlit magical realism">Forest spirit <span>↗</span></button><button class="suggestion" data-prompt="A cozy ramen shop on a rainy neon street in a futuristic Tokyo, cinematic night scene">Rainy night in Neo Tokyo <span>↗</span></button></div>
+              </div>
+              <div id="results-grid" class="results-grid" hidden></div>
+            </div>
+          </section>
+
+          <aside class="settings-column">
+            <section class="settings-card">
+              <div class="settings-heading"><span>Fine-tune</span><button id="reset-settings" title="Reset settings">↺</button></div>
+              <div class="setting-group"><div class="setting-heading"><label for="aspect">Aspect ratio</label><span>?</span></div><div class="ratio-options">
+                <button class="ratio-option selected" data-ratio="1:1"><i class="ratio-square"></i><span>Square</span></button><button class="ratio-option" data-ratio="3:2"><i class="ratio-landscape"></i><span>Landscape</span></button><button class="ratio-option" data-ratio="2:3"><i class="ratio-portrait"></i><span>Portrait</span></button>
+              </div></div>
+              <div class="setting-group"><div class="setting-heading"><label for="image-count">Images</label><span>Choose how many to create</span></div><div class="select-wrap"><select id="image-count"><option value="1">1 image</option><option value="2" selected>2 images</option><option value="4">4 images</option></select><span class="select-arrow">⌄</span></div></div>
+              <div class="setting-group"><div class="setting-heading"><label for="negative">Negative prompt</label><button class="info-dot" title="Things you don't want in the image">i</button></div><input id="negative" type="text" placeholder="e.g. blurry, text, watermark" /></div>
+              <details class="advanced-settings"><summary><span class="advanced-caret">›</span> Advanced settings</summary><div class="advanced-body">
+                <div class="setting-heading"><label for="seed">Seed</label><span>−1 for random</span></div><input id="seed" type="number" value="-1" />
+                <div class="setting-heading"><label for="steps">Steps</label><span id="steps-value">28</span></div><input id="steps" type="range" min="10" max="50" value="28" />
+                <div class="setting-heading"><label for="cfg">Guidance scale</label><span id="cfg-value">7</span></div><input id="cfg" type="range" min="1" max="15" value="7" />
+                <div class="setting-heading"><label for="checkpoint">Checkpoint model</label></div><input id="checkpoint" type="text" value="dreamshaper_8.safetensors" />
+                <p class="advanced-note">Used when connected to your local ComfyUI server.</p>
+              </div></details>
+              <div class="generate-area"><button id="generate-btn" class="generate-button"><span class="generate-icon">✳</span><span>Generate image</span><span class="button-shortcut">↵</span></button><div class="generate-note"><span>✦</span> Your art stays yours. Always.</div></div>
+            </section>
+            <section class="tip-card"><div class="tip-icon">✧</div><div><b>A little prompt magic</b><p>Add details about lighting, mood, and materials to guide your image in a direction you love.</p><button id="tip-example" class="tip-link">Try an example <span>→</span></button></div></section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="gallery-view" class="content-view alternate-view" hidden><div class="page-heading"><div><div class="overline"><span class="overline-line"></span> YOUR COLLECTION</div><h1>My <em>gallery.</em></h1><p>A little universe of everything you've made.</p></div></div><div id="gallery-grid" class="gallery-grid"></div></section>
+      <section id="explore-view" class="content-view alternate-view" hidden><div class="page-heading"><div><div class="overline"><span class="overline-line"></span> A LITTLE INSPIRATION</div><h1>Ideas are <em>everywhere.</em></h1><p>Pick a starting point, then make it wonderfully yours.</p></div></div><div id="explore-grid" class="explore-grid"></div></section>
+      <footer class="footer"><span>Made for curious minds <span class="footer-star">✦</span></span><span>AETHERFORGE <b>·</b> LOCAL ART STUDIO</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="settings-dialog" class="modal"><form method="dialog" id="settings-form"><div class="modal-header"><div><span class="overline">LOCAL GENERATION</span><h2>Connect your studio</h2></div><button class="modal-close" aria-label="Close">×</button></div><p class="modal-copy">Connect to AetherForge's local API to send prompts to ComfyUI. Your images never leave your computer.</p><label for="api-url">AetherForge API address</label><input id="api-url" type="url" value="http://127.0.0.1:8000/api/v1" placeholder="http://127.0.0.1:8000/api/v1" /><div class="modal-footnote"><span>●</span> For a local backend running on this machine</div><div class="modal-actions"><button type="button" class="subtle-button" id="test-connection">Test connection</button><button type="submit" class="modal-save">Save connection</button></div><div id="connection-result" class="connection-result"></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
